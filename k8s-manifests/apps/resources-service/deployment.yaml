@@ -25,3 +25,10 @@ spec:
               value: external-postgres-resources
             - name: RESOURCES_DB_PORT
               value: "5432"
+          volumeMounts:
+            - mountPath: /data/resources
+              name: resources-volume
+      volumes:
+        - name: resources-volume
+          persistentVolumeClaim:
+            claimName: resources-pvc

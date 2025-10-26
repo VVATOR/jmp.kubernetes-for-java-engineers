@@ -25,3 +25,10 @@ spec:
               value: external-postgres-songs
             - name: SONGS_DB_PORT
               value: "5432"
+          volumeMounts:
+            - mountPath: /data/songs
+              name: songs-volume
+      volumes:
+        - name: songs-volume
+          persistentVolumeClaim:
+            claimName: songs-pvc
