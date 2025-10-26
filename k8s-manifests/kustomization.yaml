@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ./namespaces/k8s-program-namespace.yaml
+  - ./databases/external-postgres-songs-service.yaml
+  - ./databases/external-postgres-resources-service.yaml
+  - ./apps/songs-service/deployment.yaml
+  - ./apps/songs-service/service.yaml
+  - ./apps/resources-service/deployment.yaml
+  - ./apps/resources-service/service.yaml

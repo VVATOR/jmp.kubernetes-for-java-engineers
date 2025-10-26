@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resources-deployment
+  namespace: k8s-program
+spec:
+  selector:
+    matchLabels:
+      app: resources-app
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: resources-app
+        owner: vikhlaev
+    spec:
+      containers:
+        - name: resources-container
+          image: resources-service:latest
+          imagePullPolicy: IfNotPresent  #The image will be pulled only if it is not already present locally.
+          ports:
+            - containerPort: 8080
+          env:
+            - name: RESOURCES_DB_URL
+              value: external-postgres-resources
+            - name: RESOURCES_DB_PORT
+              value: "5432"
