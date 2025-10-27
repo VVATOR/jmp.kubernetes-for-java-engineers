@@ -1,0 +1,40 @@
+.idea/
+ *.iml
+
+# Java
+*.class
+*.log
+*.tmp
+hs_err_pid*
+
+# Пакеты
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Build
+target/
+build/
+out/
+
+# Maven / Gradle
+target/
+.gradle/
+build/
+.mvn/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
