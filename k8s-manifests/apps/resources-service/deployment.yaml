@@ -6,12 +6,12 @@ metadata:
 spec:
   selector:
     matchLabels:
-      app: resources-app
+      app: resources-service
   replicas: 2
   template:
     metadata:
       labels:
-        app: resources-app
+        app: resources-service
         owner: vikhlaev
     spec:
       containers:
@@ -22,7 +22,7 @@ spec:
             - containerPort: 8080
           env:
             - name: RESOURCES_DB_URL
-              value: external-postgres-resources
+              value: postgres-resources-0.postgres-resources.k8s-program.svc.cluster.local
             - name: RESOURCES_DB_PORT
               value: "5432"
           volumeMounts:

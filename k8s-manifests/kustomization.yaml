@@ -5,13 +5,16 @@ resources:
   # Namespace
   - ./namespaces/k8s-program-namespace.yaml
   # Storage
-  - ./storage/songs-pv.yaml
+  - ./storage/storage-class.yaml
   - ./storage/resources-pv.yaml
+  - ./storage/songs-pv.yaml
   # Databases
-  - ./databases/external-postgres-songs-service.yaml
-  - ./databases/external-postgres-resources-service.yaml
+  - ./databases/postgres-resources-statefulset.yaml
+  - ./databases/postgres-resources-service.yaml
+  - ./databases/postgres-songs-statefulset.yaml
+  - ./databases/postgres-songs-service.yaml
   # Applications
-  - ./apps/songs-service/deployment.yaml
-  - ./apps/songs-service/service.yaml
   - ./apps/resources-service/deployment.yaml
   - ./apps/resources-service/service.yaml
+  - ./apps/songs-service/deployment.yaml
+  - ./apps/songs-service/service.yaml
